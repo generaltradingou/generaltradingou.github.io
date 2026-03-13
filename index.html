@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>General Trading OU | Nutikad Lahendused</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+sans: ['Inter', 'sans-serif'],
+},
+colors: {
+brand: {
+dark: '#1a1a1a',
+light: '#fdfdfc',
+accent: '#c95d3b',
+surface: '#f3f4f6',
+text: '#2d3748'
+}
+},
+boxShadow: {
+'soft': '0 10px 40px -10px rgba(0,0,0,0.08)',
+'inner-soft': 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.06)',
+}
+}
+}
+}
+</script>
+<style>
+:root {
+--transition-speed: 0.3s;
+}
+html {
+scroll-behavior: smooth;
+background-color: #fdfdfc;
+}
+body {
+font-family: 'Inter', sans-serif;
+color: #1a1a1a;
+overflow-x: hidden;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+::-webkit-scrollbar {
+width: 8px;
+}
+::-webkit-scrollbar-track {
+background: #fdfdfc;
+}
+::-webkit-scrollbar-thumb {
+background: #cbd5e1;
+border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+background: #94a3b8;
+}
+.glass-nav {
+background: rgba(253, 253, 252, 0.85);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+.btn-primary {
+background-color: #1a1a1a;
+color: #ffffff;
+transition: all var(--transition-speed) ease;
+position: relative;
+overflow: hidden;
+}
+.btn-primary:hover {
+background-color: #333333;
+transform: translateY(-1px);
+box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.btn-accent {
+background-color: #c95d3b;
+color: #ffffff;
+transition: all var(--transition-speed) ease;
+}
+.btn-accent:hover {
+background-color: #b04e2f;
+transform: translateY(-1px);
+box-shadow: 0 4px 12px rgba(201, 93, 59, 0.25);
+}
+.card-hover {
+transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.card-hover:hover {
+transform: translateY(-8px);
+box-shadow: 0 20px 40px -15px rgba(0,0,0,0.1);
+}
+.modal-overlay {
+opacity: 0;
+visibility: hidden;
+transition: all 0.3s ease-out;
+backdrop-filter: blur(5px);
+}
+.modal-overlay.active {
+opacity: 1;
+visibility: visible;
+}
+.modal-content {
+transform: translateY(20px) scale(0.95);
+opacity: 0;
+transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.modal-overlay.active .modal-content {
+transform: translateY(0) scale(1);
+opacity: 1;
+}
+input:focus, textarea:focus {
+outline: none;
+border-color: #1a1a1a;
+box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.1);
+}
+.bg-pattern {
+background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+background-size: 24px 24px;
+}
+.hero-image-clip {
+clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+}
+@keyframes float {
+0% { transform: translateY(0px); }
+50% { transform: translateY(-10px); }
+100% { transform: translateY(0px); }
+}
+.floating-element {
+animation: float 6s ease-in-out infinite;
+}
+.floating-element-delayed {
+animation: float 6s ease-in-out 3s infinite;
+}
+.section-divider {
+height: 1px;
+background: linear-gradient(90deg, transparent, rgba(0,0,0,0.05), transparent);
+margin: 0 auto;
+width: 80%;
+}
+.nav-link {
+position: relative;
+text-decoration: none;
+}
+.nav-link::after {
+content: '';
+position: absolute;
+width: 0;
+height: 2px;
+bottom: -4px;
+left: 0;
+background-color: #1a1a1a;
+transition: width 0.3s ease;
+}
+.nav-link:hover::after {
+width: 100%;
+}
+.process-line {
+position: absolute;
+top: 24px;
+left: 50%;
+width: 100%;
+height: 2px;
+background: #e2e8f0;
+z-index: 0;
+}
+@media (max-width: 768px) {
+.process-line {
+display: none;
+}
+}
+.success-checkmark {
+width: 80px;
+height: 80px;
+margin: 0 auto;
+}
+.success-checkmark path {
+stroke-dasharray: 100;
+stroke-dashoffset: 100;
+animation: draw 1s ease-in-out forwards;
+}
+@keyframes draw {
+to { stroke-dashoffset: 0; }
+}
+</style>
+</head>
+<body class="antialiased text-brand-text">
+
+<nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+<div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2 17L12 22L22 17" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2 12L12 17L22 12" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<span class="font-bold text-xl tracking-tight text-brand-dark">General Trading OU</span>
+</div>
+<div class="hidden md:flex items-center space-x-8">
+<a href="#home" class="nav-link text-sm font-medium text-brand-dark">Pealeht</a>
+<a href="#about" class="nav-link text-sm font-medium text-brand-dark">Protsessid</a>
+<a href="#services" class="nav-link text-sm font-medium text-brand-dark">Lahendused</a>
+<a href="#advantages" class="nav-link text-sm font-medium text-brand-dark">Eelised</a>
+</div>
+<div class="hidden md:block">
+<button onclick="openModal()" class="btn-primary px-6 py-2.5 rounded-full text-sm font-medium">
+Võta ühendust
+</button>
+</div>
+<div class="md:hidden">
+<button id="mobile-menu-btn" class="text-brand-dark focus:outline-none">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 12H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3 6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</button>
+</div>
+</div>
+</nav>
+
+<section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full bg-pattern opacity-40 z-0"></div>
+<div class="max-w-7xl mx-auto px-6 relative z-10">
+<div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+<div class="max-w-2xl">
+<div class="inline-block px-4 py-1.5 rounded-full bg-brand-surface text-brand-dark text-xs font-semibold tracking-wide uppercase mb-6 border border-gray-200">
+B2B Hulgikaubandus & IT
+</div>
+<h1 class="text-5xl lg:text-7xl font-bold leading-tight mb-6 text-brand-dark tracking-tighter">
+Nutikad lahendused <br/>
+<span class="text-brand-accent">hulgikaubanduses</span>
+</h1>
+<p class="text-lg text-gray-600 mb-10 leading-relaxed max-w-xl">
+General Trading OU optimeerib teie tarneahelat, integreerides kaasaegsed IT-süsteemid esmatarbekaupade hulgimüügiga, tagades enneolematu läbipaistvuse ja kiiruse.
+</p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button onclick="openModal()" class="btn-primary px-8 py-4 rounded-full text-base font-medium flex justify-center items-center gap-2">
+Alusta koostööd
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 5L19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</button>
+<a href="#about" class="px-8 py-4 rounded-full text-base font-medium text-brand-dark bg-white border border-gray-200 hover:bg-gray-50 transition-colors text-center">
+Uuri lähemalt
+</a>
+</div>
+</div>
+<div class="relative">
+<div class="absolute inset-0 bg-brand-accent rounded-3xl transform rotate-3 scale-105 opacity-10 floating-element-delayed"></div>
+<div class="relative rounded-3xl overflow-hidden shadow-2xl hero-image-clip z-10 bg-brand-dark aspect-[4/3]">
+<img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Corporate Logistics" class="w-full h-full object-cover opacity-80 mix-blend-overlay">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8 w-full">
+<div class="bg-white/10 backdrop-blur-md border border-white/20 p-6 rounded-2xl text-white">
+<div class="flex items-center gap-4 mb-3">
+<div class="w-12 h-12 rounded-full bg-brand-accent flex items-center justify-center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 16V8C20.9996 7.64927 20.9071 7.30481 20.7315 7.00116C20.556 6.69751 20.3037 6.44536 20 6.27L13 2.27C12.696 2.09446 12.3511 2.00205 12 2.00205C11.6489 2.00205 11.304 2.09446 11 2.27L4 6.27C3.69626 6.44536 3.44398 6.69751 3.26846 7.00116C3.09294 7.30481 3.00036 7.64927 3 8V16C3.00036 16.3507 3.09294 16.6952 3.26846 16.9988C3.44398 17.3025 3.69626 17.5546 4 17.73L11 21.73C11.304 21.9055 11.6489 21.9979 12 21.9979C12.3511 21.9979 12.696 21.9055 13 21.73L20 17.73C20.3037 17.5546 20.556 17.3025 20.7315 16.9988C20.9071 16.6952 20.9996 16.3507 21 16Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3.27002 6.95996L12 12.01L20.73 6.95996" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 22.08V12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<div>
+<h3 class="font-semibold text-lg">Globaalne Haare</h3>
+<p class="text-white/80 text-sm">Euroopa Liidu turg</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-brand-surface rounded-full mix-blend-multiply filter blur-3xl opacity-70 floating-element"></div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="about" class="py-24 bg-white relative">
+<div class="max-w-7xl mx-auto px-6">
+<div class="max-w-3xl mx-auto text-center">
+<h2 class="text-brand-accent font-semibold tracking-wider uppercase text-sm mb-3">Meie Ettevõttest</h2>
+<h3 class="text-3xl md:text-4xl font-bold text-brand-dark mb-8">Innovatsioon hulgikaubanduse südames</h3>
+<p class="text-lg text-gray-600 leading-relaxed mb-6">
+General Trading OU on spetsialiseerunud mitmesuguste esmatarbekaupade hulgimüügile, keskendudes innovatsioonile ja efektiivsusele. Meie meeskond ühendab sügavad teadmised logistikast uusimate digitaalsete tööriistadega, et tagada sujuv kaubaringlus. Asudes Tallinna südames, ulatub meie tegevusvõrgustik üle kogu Euroopa.
+</p>
+<p class="text-lg text-gray-600 leading-relaxed">
+Me usume, et tehnoloogia ja kaubanduse sünergia on jätkusuutliku kasvu võti. Pakume oma partneritele läbipaistvaid, andmepõhiseid lahendusi, mis vähendavad kulusid ja optimeerivad protsesse. Meie eesmärk on muuta traditsiooniline hulgikaubandus kiiremaks, turvalisemaks ja tulusamaks.
+</p>
+</div>
+</div>
+</section>
+
+<section id="services" class="py-24 bg-brand-surface">
+<div class="max-w-7xl mx-auto px-6">
+<div class="mb-16 md:flex justify-between items-end">
+<div class="max-w-2xl">
+<h2 class="text-brand-accent font-semibold tracking-wider uppercase text-sm mb-3">Teenuste Portfell</h2>
+<h3 class="text-3xl md:text-4xl font-bold text-brand-dark">Digitaalselt toetatud kaubandus</h3>
+</div>
+<div class="mt-6 md:mt-0">
+<button onclick="openModal()" class="text-brand-dark font-semibold inline-flex items-center gap-2 hover:text-brand-accent transition-colors">
+Kõik teenused
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 5L19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</button>
+</div>
+</div>
+
+<div class="grid md:grid-cols-3 gap-8">
+<div class="bg-white p-10 rounded-3xl card-hover border border-gray-100 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-brand-surface rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-150 duration-500 ease-out z-0"></div>
+<div class="relative z-10">
+<div class="w-14 h-14 rounded-2xl bg-brand-dark text-white flex items-center justify-center mb-8 shadow-lg">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 10V8C20.9996 7.64927 20.9071 7.30481 20.7315 7.00116C20.556 6.69751 20.3037 6.44536 20 6.27L13 2.27C12.696 2.09446 12.3511 2.00205 12 2.00205C11.6489 2.00205 11.304 2.09446 11 2.27L4 6.27C3.69626 6.44536 3.44398 6.69751 3.26846 7.00116C3.09294 7.30481 3.00036 7.64927 3 8V16C3.00036 16.3507 3.09294 16.6952 3.26846 16.9988C3.44398 17.3025 3.69626 17.5546 4 17.73L11 21.73C11.304 21.9055 11.6489 21.9979 12 21.9979C12.3511 21.9979 12.696 21.9055 13 21.73L16 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3.27002 6.95996L12 12.01L20.73 6.95996" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 22.08V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 15L19 17L23 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<h4 class="text-xl font-bold text-brand-dark mb-4">Digitaalne Tarneahel</h4>
+<p class="text-gray-600 leading-relaxed text-sm">
+Pakume täiustatud tarkvaralahendusi kaupade liikumise reaalajas jälgimiseks. See tagab maksimaalse läbipaistvuse ja minimeerib logistilisi viivitusi. Teie ettevõte saab teha andmepõhiseid otsuseid igas etapis.
+</p>
+</div>
+</div>
+
+<div class="bg-brand-dark p-10 rounded-3xl card-hover shadow-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-[#333333] rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-150 duration-500 ease-out z-0"></div>
+<div class="relative z-10 text-white">
+<div class="w-14 h-14 rounded-2xl bg-white text-brand-dark flex items-center justify-center mb-8">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2 12H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 2C14.5013 4.73835 15.9228 8.29203 16 12C15.9228 15.708 14.5013 19.2616 12 22C9.49872 19.2616 8.07725 15.708 8 12C8.07725 8.29203 9.49872 4.73835 12 2V2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<h4 class="text-xl font-bold mb-4 text-white">B2B E-kaubandus</h4>
+<p class="text-gray-300 leading-relaxed text-sm">
+Loome ja haldame turvalisi digitaalseid tellimuskeskkondi hulgimüügiklientidele. Automatiseeritud süsteemid vähendavad käsitööd ja vigade ohtu töötlemisel. See kiirendab oluliselt kaupade jõudmist lõpptarbijani.
+</p>
+</div>
+</div>
+
+<div class="bg-white p-10 rounded-3xl card-hover border border-gray-100 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-brand-surface rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-150 duration-500 ease-out z-0"></div>
+<div class="relative z-10">
+<div class="w-14 h-14 rounded-2xl bg-brand-dark text-white flex items-center justify-center mb-8 shadow-lg">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M18 20V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 20V4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6 20V14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<h4 class="text-xl font-bold text-brand-dark mb-4">Varude Analüütika</h4>
+<p class="text-gray-600 leading-relaxed text-sm">
+Rakendame nutikaid algoritme, et prognoosida nõudlust ja optimeerida laoseise. See aitab vältida üleliigseid kulusid ja tagab kättesaadavuse. Analüütilised töölauad annavad selge ülevaate efektiivsusest.
+</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="advantages" class="py-24 bg-white relative">
+<div class="max-w-7xl mx-auto px-6 relative z-10">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<h2 class="text-brand-accent font-semibold tracking-wider uppercase text-sm mb-3">Miks Meie</h2>
+<h3 class="text-3xl md:text-4xl font-bold text-brand-dark">Konkurentsieelised turul</h3>
+</div>
+
+<div class="grid md:grid-cols-3 gap-y-12 md:gap-x-12">
+<div class="text-center group">
+<div class="w-20 h-20 mx-auto bg-brand-surface rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-accent group-hover:text-white transition-colors duration-300 text-brand-dark">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<h4 class="text-xl font-bold text-brand-dark mb-3">Tehnoloogiline Üleolek</h4>
+<p class="text-gray-600 text-sm leading-relaxed">
+Integreerime uusimad IT-lahendused traditsioonilisse hulgikaubandusse, pakkudes oma partneritele selget konkurentsieelist ja operatiivset kiirust.
+</p>
+</div>
+
+<div class="text-center group">
+<div class="w-20 h-20 mx-auto bg-brand-surface rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-accent group-hover:text-white transition-colors duration-300 text-brand-dark">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<h4 class="text-xl font-bold text-brand-dark mb-3">Andmepõhine Täpsus</h4>
+<p class="text-gray-600 text-sm leading-relaxed">
+Kõik meie otsused, tarneprognoosid ja soovitused põhinevad süvaanalüüsil ning reaalajas kogutud objektiivsetel turuandmetel.
+</p>
+</div>
+
+<div class="text-center group">
+<div class="w-20 h-20 mx-auto bg-brand-surface rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-accent group-hover:text-white transition-colors duration-300 text-brand-dark">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<h4 class="text-xl font-bold text-brand-dark mb-3">Skaleeritavad Lahendused</h4>
+<p class="text-gray-600 text-sm leading-relaxed">
+Meie süsteemid ja logistikavõrgustikud kasvavad harmooniliselt koos teie ettevõttega, kohandudes kiirelt muutuvate turutingimustega.
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="process" class="py-24 bg-white">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center max-w-2xl mx-auto mb-20">
+<h2 class="text-brand-accent font-semibold tracking-wider uppercase text-sm mb-3">Tööprotsess</h2>
+<h3 class="text-3xl md:text-4xl font-bold text-brand-dark">Kuidas me töötame</h3>
+</div>
+
+<div class="relative">
+<div class="process-line"></div>
+<div class="grid md:grid-cols-3 gap-12 relative z-10">
+
+<div class="bg-white">
+<div class="w-12 h-12 rounded-full bg-brand-dark text-white font-bold text-xl flex items-center justify-center mx-auto mb-6 shadow-lg relative z-10 border-4 border-white">
+1
+</div>
+<div class="text-center bg-brand-surface p-8 rounded-2xl relative">
+<div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-6 h-6 bg-brand-surface rotate-45"></div>
+<h4 class="text-lg font-bold text-brand-dark mb-3">Vajaduste Analüüs</h4>
+<p class="text-gray-600 text-sm">
+Kaardistame teie praegused tarneahelad ja kaubamahud. Tuvastame operatiivsed kitsaskohad ja IT-süsteemide automatiseerimise võimalused.
+</p>
+</div>
+</div>
+
+<div class="bg-white">
+<div class="w-12 h-12 rounded-full bg-brand-accent text-white font-bold text-xl flex items-center justify-center mx-auto mb-6 shadow-lg relative z-10 border-4 border-white">
+2
+</div>
+<div class="text-center bg-brand-surface p-8 rounded-2xl relative">
+<div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-6 h-6 bg-brand-surface rotate-45"></div>
+<h4 class="text-lg font-bold text-brand-dark mb-3">Süsteemide Integreerimine</h4>
+<p class="text-gray-600 text-sm">
+Rakendame kohandatud digitaalsed lahendused ja logistikaplaanid, ühendades need sujuvalt teie ettevõtte olemasolevate äriprotsessidega.
+</p>
+</div>
+</div>
+
+<div class="bg-white">
+<div class="w-12 h-12 rounded-full bg-brand-dark text-white font-bold text-xl flex items-center justify-center mx-auto mb-6 shadow-lg relative z-10 border-4 border-white">
+3
+</div>
+<div class="text-center bg-brand-surface p-8 rounded-2xl relative">
+<div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-6 h-6 bg-brand-surface rotate-45"></div>
+<h4 class="text-lg font-bold text-brand-dark mb-3">Pidev Optimeerimine</h4>
+<p class="text-gray-600 text-sm">
+Jälgime reaalajas tulemusi ja laoseise, kogume andmeid ja teeme süsteemi täiustusi maksimaalse pikaajalise efektiivsuse tagamiseks.
+</p>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<section class="py-24 bg-brand-dark text-white relative overflow-hidden">
+<div class="absolute top-0 right-0 w-1/2 h-full bg-pattern opacity-10"></div>
+<div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
+<h2 class="text-3xl md:text-5xl font-bold mb-6">Valmis viima hulgikaubanduse<br/><span class="text-brand-accent">uuele tasemele?</span></h2>
+<p class="text-gray-400 mb-10 max-w-2xl mx-auto text-lg">
+Meie spetsialistid on valmis analüüsima teie ärivajadusi ja pakkuma rätsepatööna valminud integreeritud lahendusi.
+</p>
+<button onclick="openModal()" class="btn-accent px-10 py-4 rounded-full text-lg font-medium shadow-lg hover:shadow-xl">
+Algatame arutelu
+</button>
+</div>
+</section>
+
+<footer class="bg-[#111111] py-16 text-gray-400 border-t border-gray-800">
+<div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-3">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2 17L12 22L22 17" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2 12L12 17L22 12" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<span class="font-bold text-xl tracking-tight text-white">General Trading OU</span>
+</div>
+<div class="text-center md:text-right text-sm">
+<p class="mb-2 hover:text-white transition-colors">Joe tn 9 Tallinn, 10151 Estonia</p>
+<p class="hover:text-white transition-colors">mail@generaltradingou.org</p>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-6 mt-10 text-center text-xs border-t border-gray-800 pt-8 opacity-60">
+&copy; 2026 General Trading OU. Kõik õigused kaitstud.
+</div>
+</footer>
+
+<div id="contactModal" class="fixed inset-0 z-[9999] flex items-center justify-center modal-overlay">
+<div class="absolute inset-0 bg-brand-dark/80 backdrop-blur-sm" onclick="closeModal()"></div>
+<div class="bg-white rounded-3xl w-full max-w-lg mx-4 relative modal-content shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+<div class="flex justify-between items-center p-6 border-b border-gray-100 bg-white sticky top-0 z-10">
+<h3 class="text-xl font-bold text-brand-dark">Võtke meiega ühendust</h3>
+<button onclick="closeModal()" class="text-gray-400 hover:text-brand-dark transition-colors p-2 rounded-full hover:bg-gray-100 focus:outline-none">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</button>
+</div>
+
+<div class="p-8 overflow-y-auto" id="formContainer">
+<p class="text-sm text-gray-600 mb-8">
+Oleme valmis viima teie hulgikaubanduse uuele tasemele. Täitke allolev vorm ja meie spetsialistid võtavad teiega peatselt ühendust.
+</p>
+<form id="contactForm" onsubmit="submitForm(event)">
+<div class="space-y-5">
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-1">Nimi</label>
+<input type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white transition-colors text-sm" placeholder="Teie nimi või ettevõte">
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-1">E-post</label>
+<input type="email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white transition-colors text-sm" placeholder="nimi@ettevote.ee">
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-1">Sõnum</label>
+<textarea required rows="4" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white transition-colors text-sm resize-none" placeholder="Kirjeldage lühidalt oma soovi..."></textarea>
+</div>
+<button type="submit" class="w-full btn-primary py-4 rounded-xl font-medium text-sm mt-4">
+Saada päring
+</button>
+</div>
+</form>
+</div>
+
+<div class="p-12 text-center hidden flex-col items-center justify-center h-full" id="successContainer">
+<div class="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mb-6">
+<svg class="success-checkmark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 13L9 17L19 7" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<h3 class="text-2xl font-bold text-brand-dark mb-2">Edukalt saadetud</h3>
+<p class="text-gray-600">Teie sõnum on edukalt saadetud. Täname huvi eest, võtame peagi ühendust.</p>
+<button onclick="closeModal()" class="mt-8 px-8 py-3 bg-gray-100 hover:bg-gray-200 text-brand-dark rounded-full font-medium transition-colors text-sm">
+Sulge aken
+</button>
+</div>
+</div>
+</div>
+
+<script>
+const modal = document.getElementById('contactModal');
+const formContainer = document.getElementById('formContainer');
+const successContainer = document.getElementById('successContainer');
+const contactForm = document.getElementById('contactForm');
+const navbar = document.getElementById('navbar');
+
+function openModal() {
+modal.classList.add('active');
+document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+modal.classList.remove('active');
+document.body.style.overflow = '';
+setTimeout(() => {
+formContainer.style.display = 'block';
+successContainer.classList.remove('flex');
+successContainer.classList.add('hidden');
+contactForm.reset();
+}, 300);
+}
+
+function submitForm(e) {
+e.preventDefault();
+formContainer.style.display = 'none';
+successContainer.classList.remove('hidden');
+successContainer.classList.add('flex');
+}
+
+window.addEventListener('scroll', () => {
+if (window.scrollY > 50) {
+navbar.classList.add('shadow-sm');
+navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+} else {
+navbar.classList.remove('shadow-sm');
+navbar.style.background = 'rgba(253, 253, 252, 0.85)';
+}
+});
+</script>
+</body>
+</html>
